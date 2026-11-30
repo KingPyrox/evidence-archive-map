@@ -1,7 +1,7 @@
 import { loadAll } from '../services/data.js';
 import { esc, int, money, date, month, countWord, listWords, fileName, monthRange, monthTick, nameCase } from '../helpers/format.js';
 import { $, options, table, setParams, ext, figure, caption, term, changeBox } from '../helpers/dom.js';
-import { chart, namedBars, DECALS } from '../helpers/chart.js';
+import { chart, namedBars, keyHeight, DECALS } from '../helpers/chart.js';
 import { DATASET_COLORS, DATASET_PALETTE } from '../enums/kinds.js';
 
 export const title = 'Lobbying';
@@ -107,7 +107,7 @@ export async function render(root, params) {
 
     const a = stacked((r) => r.institutions, rows, 20);
     caption(root, 'l-inst-chart', a.first ? `${esc(a.first[0])} is named in the most records: ${a.first[1]} of ${rows.length}.` : none);
-    const ia = namedBars(instChart, a.cats, { right: 90, head: multi ? 30 : 0 });
+    const ia = namedBars(instChart, a.cats, { right: 90, key: multi ? a.series.map((s) => s.name) : [] });
     instChart.setOption({
       ...DECALS, grid: ia.grid, xAxis: ia.xAxis, yAxis: ia.yAxis,
       legend: { top: 0, show: multi, data: a.series.map((s) => s.name) },
@@ -123,12 +123,15 @@ export async function render(root, params) {
     const peak = perMonth.indexOf(Math.max(...perMonth));
     caption(root, 'l-month', rows.length ? `${month(months[peak])} had the most records: ${perMonth[peak]}.` : none);
     const monthSeries = lob.datasets.map((d) => ({ name: NAMES[d.id], type: 'bar', stack: 'all', itemStyle: { color: COLORS[d.id] }, data: months.map((m) => rows.filter((r) => r.dataset === d.id && r.date.startsWith(m)).length) }));
+    // room above the bars for the key (more rows on a phone) and the "the most" label over the busiest month
+    const monthTop = () => (multi ? keyHeight(monthSeries.map((s) => s.name), monthChart.getDom().clientWidth) + 22 : 28);
+    monthChart.refit = () => monthChart.setOption({ grid: { top: monthTop() } });
     monthChart.setOption({
       ...DECALS,
       legend: { top: 0, show: multi, data: monthSeries.map((s) => s.name) },
       tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: (ps) => `<b>${esc(month(months[ps[0].dataIndex]))}</b><br>${ps.filter((p) => p.value && p.seriesId !== '_total').map((p) => `${p.marker}${esc(p.seriesName)}: ${p.value}`).join('<br>') || 'No records'}` },
-      grid: { left: 10, right: 20, top: multi ? 52 : 28, bottom: 10, containLabel: true },
-      xAxis: { type: 'category', data: months, axisLabel: { interval: 0, formatter: monthTick(months.length) } },
+      grid: { left: 10, right: 20, top: monthTop(), bottom: 10, containLabel: true },
+      xAxis: { type: 'category', data: months, axisLabel: { interval: 0, formatter: monthTick(months, monthChart.getDom()) } },
       yAxis: { type: 'value', minInterval: 1 },
       // the busiest month, which the title names, is labelled on the chart; the label leans inward near the edges
       series: [...monthSeries, totals(months, monthSeries, { position: 'top', peak, align: peak < months.length / 4 ? 'left' : peak > (3 * months.length) / 4 ? 'right' : 'center' })],
@@ -139,7 +142,7 @@ export async function render(root, params) {
     // when every bar comes from one list, the list's name goes at the end of the bar and no key is needed
     const lists = b.cats.map((_, i) => b.series.filter((s) => s.data[i]).map((s) => s.name));
     const named = multi && lists.every((l) => l.length === 1);
-    const ca = namedBars(clientChart, b.cats, { right: named ? 170 : 90, head: multi && !named ? 30 : 0 });
+    const ca = namedBars(clientChart, b.cats, { right: named ? 170 : 90, key: multi && !named ? b.series.map((s) => s.name) : [] });
     clientChart.setOption({
       ...DECALS, grid: ca.grid, xAxis: ca.xAxis, yAxis: ca.yAxis,
       legend: { top: 0, show: multi && !named, data: b.series.map((s) => s.name) },

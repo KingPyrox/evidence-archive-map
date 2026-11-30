@@ -129,13 +129,19 @@ export async function render(root, params) {
     const names = [...new Set([...links.map((l) => l.source), ...links.map((l) => l.target)])];
     const lead = flows[0];
     caption(root, 't-chart', `${esc(t.key)}: ${moneyShort(t.moved)} moved in ${flows.length} transfers. The largest was ${esc(lead.from)} to ${esc(lead.to)}, ${lead.split ? 'about ' : ''}${moneyShort(lead.amount)}.`);
-    // full names, wrapped; the chart grows until every name has room beside its band
-    const labelWidth = Math.max(100, Math.floor((flowChart.getDom().clientWidth - 60) / 2) - 8);
-    // the gap between boxes is as tall as the tallest wrapped name, so names of small boxes never overlap
-    const gap = Math.max(8, ...names.map((n) => lines(n.trim(), labelWidth) * 15)) + 4;
-    const most = Math.max(...[true, false].map((side) => names.filter((n) => n.startsWith('→') === side).length));
-    flowChart.getDom().style.height = `${Math.max(420, Math.min(4000, most * gap + 320))}px`;
-    flowChart.resize();
+    // full names, wrapped; the chart grows until every name has room beside its band. On a narrow screen the names
+    // wrap tighter so the two columns of names never meet in the middle. Runs again when the window is resized.
+    const fit = () => {
+      const labelWidth = Math.max(60, Math.floor((flowChart.getDom().clientWidth - 60) / 2) - 8);
+      // the gap between boxes is as tall as the tallest wrapped name, so names of small boxes never overlap
+      const gap = Math.max(8, ...names.map((n) => lines(n.trim(), labelWidth) * 15)) + 4;
+      const most = Math.max(...[true, false].map((side) => names.filter((n) => n.startsWith('→') === side).length));
+      flowChart.getDom().style.height = `${Math.max(420, Math.min(4000, most * gap + 320))}px`;
+      flowChart.resize();
+      return { labelWidth, gap };
+    };
+    const { labelWidth, gap } = fit();
+    flowChart.refit = () => { const f = fit(); flowChart.setOption({ series: [{ nodeGap: f.gap, label: { width: f.labelWidth } }] }); };
     flowChart.setOption({
       tooltip: { confine: true, formatter: (p) => (p.dataType === 'edge' ? `${esc(p.data.source)} ${esc(p.data.target)}<br><b>${p.data.split ? '≈ ' : ''}${money(p.data.value)}</b>` : esc(p.name)) },
       series: [{

@@ -1,7 +1,7 @@
 import { loadAll } from '../services/data.js';
 import { esc, int, fileName, nameCase } from '../helpers/format.js';
 import { $, table, ext, setParams, figure, term } from '../helpers/dom.js';
-import { chart, BAR, BAR_SOFT } from '../helpers/chart.js';
+import { chart, onResize, textWidth, BAR, BAR_SOFT } from '../helpers/chart.js';
 
 export const title = 'Who owns what';
 
@@ -14,8 +14,7 @@ const TYPE_COLORS = {
   'Outside investor': '#047857',
 };
 const MAX_HITS = 40;
-const COL_W = 370; // px per level of the diagram; names longer than NAME_MAX are shortened to fit
-const NAME_MAX = 34;
+const COL_W = 370; // px per level of the diagram at least; a wide screen shares its spare room between the levels
 const ROW_H = 17; // px per company row
 const ROOT_W = 190; // room for "Brookfield Corporation" left of the first dot
 const TOP = 12;
@@ -105,17 +104,26 @@ export async function render(root, params) {
   const box = $('#o-scroll', root);
   const el = $('#o-tree', root);
   const tree = chart(el, {});
-  const short = (t) => (t.length > NAME_MAX ? `${t.slice(0, NAME_MAX - 1)}…` : t);
+  // A name gets the room its column has: in full when it fits, else shortened with "…" (the tooltip and the List view show it in full).
+  let room = () => COL_W;
+  const fitName = (t, rest, px) => {
+    if (textWidth(t + rest, 11) <= px) return t;
+    let k = t.length;
+    while (k > 12 && textWidth(`${t.slice(0, k - 1)}…${rest}`, 11) > px) k--;
+    return `${t.slice(0, k - 1)}…`;
+  };
   const isOpen = (n) => state.open.includes(n);
   const rows = (n) => (isOpen(n) && n.children.length ? n.children.reduce((a, c) => a + rows(c), 0) : 1);
 
-  function toData(n) {
+  function toData(n, depth = 0) {
     const open = isOpen(n);
     const hit = n === state.target;
     const color = TYPE_COLORS[n.link] || '#667085';
     const more = n.children.length && !open ? `  · ${int(sizeOf(n))} below` : '';
+    const rest = `${n.pct == null ? '' : ` ${n.pct}%`}${more}`;
     return {
-      name: n === o.tree ? n.name : `${short(n.name)}${n.pct == null ? '' : ` ${n.pct}%`}${more}`,
+      // bold names (open or found) run about a tenth wider than the regular text they are measured as
+      name: n === o.tree ? n.name : `${fitName(n.name, rest, room(depth) * (open || hit ? 0.9 : 1))}${rest}`,
       i: ids.get(n),
       // filled dot: owns more companies; hollow dot: owns nothing further
       symbol: n.children.length ? 'circle' : 'emptyCircle',
@@ -130,7 +138,7 @@ export async function render(root, params) {
         backgroundColor: n === o.tree ? 'transparent' : open ? '#fff' : 'rgba(255,255,255,0.88)',
         padding: [1, 3],
       },
-      children: open ? kids(n).map(toData) : [],
+      children: open ? kids(n).map((c) => toData(c, depth + 1)) : [],
     };
   }
 
@@ -143,14 +151,20 @@ export async function render(root, params) {
   }
 
   function draw() {
-    el.style.width = `${Math.max(box.clientWidth, ROOT_W + (state.open.length + 1) * COL_W)}px`;
+    const W = Math.max(box.clientWidth, ROOT_W + (state.open.length + 1) * COL_W);
+    const D = state.open.length; // the deepest level shown
+    // the last level keeps at least COL_W for its names; spare room on a wide screen is shared by every level
+    const right = Math.max(COL_W - 20, Math.round((W - ROOT_W) / (D + 1)));
+    const gap = (W - ROOT_W - right) / D;
+    room = (depth) => (depth < D ? gap : right) - 22;
+    el.style.width = `${W}px`;
     el.style.height = `${Math.max(320, rows(o.tree) * ROW_H + 30)}px`;
     tree.resize();
     tree.setOption({
       tooltip: { trigger: 'item', confine: true, formatter: tip },
       series: [{
         type: 'tree', orient: 'LR', data: [toData(o.tree)],
-        left: ROOT_W, right: COL_W - 20, top: TOP, bottom: TOP,
+        left: ROOT_W, right, top: TOP, bottom: TOP,
         expandAndCollapse: false, roam: false, animationDurationUpdate: 250,
         lineStyle: { color: '#c4c9d2', width: 1, curveness: 0.5 },
         label: { fontSize: 11, verticalAlign: 'middle' },
@@ -235,7 +249,7 @@ export async function render(root, params) {
     }
     if (b.h < 38 && !b.focus) cls += ' short';
     if (state.pick === x) cls += ' picked';
-    return `<button type="button" class="${cls}" data-b="${i}" style="left:${X[b.col]}px;top:${b.top}px;width:${W[b.col]}px;height:${b.h}px;--c:${colorOf(x)}" title="${esc(`${name}\n${meta}`)}"><span class="n">${esc(name)}</span><span class="m">${esc(meta)}</span></button>`;
+    return `<button type="button" class="${cls}" data-b="${i}" style="left:${X[b.col]}px;top:${b.top}px;width:${W[b.col]}px;height:${b.h}px;--c:${colorOf(x)};--lines:${Math.max(1, Math.floor((b.h - 22) / 15.4))}" title="${esc(`${name}\n${meta}`)}"><span class="n">${esc(name)}</span><span class="m">${esc(meta)}</span></button>`;
   }
 
   const band = ({ from: [x0, a0, a1], to: [x1, b0, b1], x }) => {
@@ -437,20 +451,40 @@ export async function render(root, params) {
     };
   }
 
-  chart($('#o-levels', root), {
-    grid: { left: 10, right: 20, top: 28, bottom: 24, containLabel: true },
+  const lv = chart($('#o-levels', root), {
+    // 'the most' sits on its own line above the number, so it never runs into the next bar's number on a phone
+    grid: { left: 10, right: 20, top: 44, bottom: 24, containLabel: true },
     tooltip: { trigger: 'axis', formatter: (ps) => `${ps[0].name} level${ps[0].name === '1' ? '' : 's'} below Brookfield: <b>${int(ps[0].value)}</b> companies` },
     xAxis: { type: 'category', name: 'levels below Brookfield', nameLocation: 'middle', nameGap: 26, data: levels.map((l) => l - 1) },
     yAxis: { type: 'value' },
     // the level the title names is dark and says so
     series: [{
       type: 'bar',
-      data: levels.map((l) => (l === widest ? { value: st.by_level[l], itemStyle: { color: BAR }, label: { fontWeight: 'bold', formatter: `${int(st.by_level[l])}, the most` } } : { value: st.by_level[l], itemStyle: { color: BAR_SOFT } })),
+      data: levels.map((l) => (l === widest ? { value: st.by_level[l], itemStyle: { color: BAR }, label: { fontWeight: 'bold', lineHeight: 15, rotate: 0, align: 'center', verticalAlign: 'bottom', formatter: `the most\n${int(st.by_level[l])}` } } : { value: st.by_level[l], itemStyle: { color: BAR_SOFT } })),
       label: { show: true, position: 'top', formatter: (p) => int(p.value) },
     }],
   });
+  // numbers stand upright on the bars only when two next to each other would touch (thin bars of similar height)
+  const vals = levels.map((l) => st.by_level[l]);
+  const upright = () => vals.some((v, i) => {
+    if (!i) return false;
+    const [x1, y1] = lv.convertToPixel({ seriesIndex: 0 }, [i - 1, vals[i - 1]]);
+    const [x2, y2] = lv.convertToPixel({ seriesIndex: 0 }, [i, v]);
+    const w = (j) => (levels[j] === widest ? textWidth('the most', 13) : textWidth(int(vals[j])));
+    const h = (j) => (levels[j] === widest ? 30 : 15);
+    return (w(i - 1) + w(i)) / 2 + 3 > x2 - x1 && Math.abs(y1 - y2) < Math.max(h(i - 1), h(i)) + 2;
+  });
+  lv.refit = () => {
+    lv.resize();
+    lv.setOption({ series: [{ label: { rotate: 0, align: 'center', verticalAlign: 'bottom' } }] });
+    if (upright()) lv.setOption({ series: [{ label: { rotate: 90, align: 'left', verticalAlign: 'middle' } }] });
+  };
+  lv.refit();
 
   root.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => setView(b.dataset.view)));
+  // a wider or narrower window lays the diagrams out again for the new width
+  tree.refit = () => { if (state.view === 'drill') draw(); };
+  onResize(() => { if (state.view === 'groups') drawGroups(); });
   $('#o-q', root).addEventListener('input', (ev) => { state.q = ev.target.value; search(); });
   $('#o-reset', root).addEventListener('click', () => {
     state.open = [o.tree];

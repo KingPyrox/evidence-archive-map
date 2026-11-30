@@ -210,11 +210,17 @@ export async function render(root, params) {
     caption(root, 'a-flow', gap > 0
       ? `In 2025-26 the government spent ${moneyShort(gap)} more than it took in${pp ? `: ${esc(pp)}` : ''}.`
       : gap < 0 ? `In 2025-26 the government took in ${moneyShort(-gap)} more than it spent.` : 'In 2025-26 the government took in exactly what it spent.');
-    // names wrap beside their bands; the gap between boxes fits the longest wrapped name, so labels never overlap
-    const labelWidth = Math.max(110, Math.floor((c.getDom().clientWidth - 70) / 2) - 10);
-    const gapPx = Math.max(...[...left, ...right].map((n) => (lines(n, labelWidth) + 1) * 15)) + 6;
-    c.getDom().style.height = `${Math.max(380, Math.max(left.length, right.length) * gapPx + 240)}px`;
-    c.resize();
+    // names wrap beside their bands; the gap between boxes fits the longest wrapped name, so labels never overlap.
+    // On a narrow screen names wrap tighter so they stay clear of the middle bar. Runs again when the window is resized.
+    const fit = () => {
+      const labelWidth = Math.max(60, Math.floor((c.getDom().clientWidth - 70) / 2) - 10);
+      const gapPx = Math.max(...[...left, ...right].map((n) => (lines(n, labelWidth) + 1) * 15)) + 6;
+      c.getDom().style.height = `${Math.max(380, Math.max(left.length, right.length) * gapPx + 240)}px`;
+      c.resize();
+      return { labelWidth, gapPx };
+    };
+    const { labelWidth, gapPx } = fit();
+    c.refit = () => { const f = fit(); c.setOption({ series: [{ nodeGap: f.gapPx, bottom: Math.ceil(f.gapPx / 2) + 4, label: { width: f.labelWidth } }] }); };
     const tip = (p) => {
       const name = p.dataType === 'edge' ? (p.data.source === MID ? p.data.target : p.data.source) : p.name;
       const r = rows.get(name);

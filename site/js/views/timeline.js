@@ -1,7 +1,7 @@
 import { loadAll } from '../services/data.js';
 import { esc, date, month, monthRange, monthTick } from '../helpers/format.js';
 import { $, sourceHtml, options, setParams, ext, figure, caption, changeBox, more, showAll } from '../helpers/dom.js';
-import { chart, DECALS } from '../helpers/chart.js';
+import { chart, keyHeight, DECALS } from '../helpers/chart.js';
 import { caseIndex } from '../helpers/cases.js';
 import { TIMELINE_LAYERS } from '../enums/kinds.js';
 
@@ -50,11 +50,15 @@ export async function render(root, params) {
       : marked
         ? `Most dated entries are from ${busy}: ${busyN} of ${rows.length}. The earliest is from ${esc(month(dated[0].slice(0, 7)))}.`
         : `${rows.length} dated entries, from ${esc(month(dated[0].slice(0, 7)))} to ${esc(month(dated[dated.length - 1].slice(0, 7)))}.`);
+    // the key wraps onto more rows on a phone; the plot (and the 'entries' axis name) then starts below it
+    const keyNames = Object.entries(TIMELINE_LAYERS).filter(([k]) => state.layers.has(k)).map(([, v]) => v.label);
+    const top = () => { const h = keyHeight(keyNames, c.getDom().clientWidth); return h > 30 ? h + 24 : 30; };
+    c.refit = () => c.setOption({ grid: { top: top() } });
     c.setOption({
       ...DECALS,
       legend: { top: 0 }, tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: (ps) => `<b>${esc(month(months[ps[0].dataIndex]))}</b><br>${ps.filter((p) => p.value).map((p) => `${p.marker}${esc(p.seriesName)}: ${p.value}`).join('<br>') || 'Nothing dated'}` },
-      grid: { left: 10, right: 20, top: 30, bottom: 10, containLabel: true },
-      xAxis: { type: 'category', data: months, axisLabel: { interval: 0, formatter: monthTick(months.length) }, axisTick: { alignWithLabel: true } },
+      grid: { left: 10, right: 20, top: top(), bottom: 10, containLabel: true },
+      xAxis: { type: 'category', data: months, axisLabel: { interval: 0, formatter: monthTick(months, c.getDom()) }, axisTick: { alignWithLabel: true } },
       yAxis: { type: 'value', minInterval: 1, name: 'entries' },
       series: Object.entries(TIMELINE_LAYERS).filter(([k]) => state.layers.has(k)).map(([k, v], j) => ({
         name: v.label, type: 'bar', stack: 'all', itemStyle: { color: v.color }, barMinHeight: 0,

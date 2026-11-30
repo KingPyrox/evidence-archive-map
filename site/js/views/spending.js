@@ -78,7 +78,8 @@ export async function render(root, params) {
       grid: { left: 10, right: 72, top: 40, bottom: 10, containLabel: true },
       legend: { show: false },
       tooltip: { trigger: 'axis', valueFormatter: (v) => (v == null ? '—' : money(v)) },
-      xAxis: { type: 'category', data: rows.map((r) => r.key), axisLabel: { rotate: 40 } },
+      // plan names sit under the plot, not on the zero line, so they never cross the bars or the money labels
+      xAxis: { type: 'category', data: rows.map((r) => r.key), axisLine: { onZero: false }, axisLabel: { rotate: 40 } },
       yAxis: { type: 'value', axisLabel: { formatter: moneyShort } },
       series: [
         { name: 'Total after this plan', type: 'bar', data: rows.map((r, i) => ({ value: r.proposed, itemStyle: missing.has(r.key) ? { color: '#dc6803', decal: STRIPES } : { color: '#1d4ed8' }, ...(i === rows.length - 1 ? { label: { show: true, position: ['100%', 0], align: 'left', verticalAlign: 'top', padding: [0, 0, 0, 4], fontWeight: 'bold', formatter: `latest\n${moneyShort(r.proposed)}`, lineHeight: 14 } } : {}) })) },

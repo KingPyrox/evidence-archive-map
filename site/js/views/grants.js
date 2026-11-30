@@ -172,7 +172,7 @@ export async function render(root, params) {
     monthChart.setOption({
       tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: (ps) => `<b>${esc(month(months[ps[0].dataIndex]))}</b><br>${fmt(ps[0].value)}` },
       grid: { left: 10, right: 20, top: 28, bottom: 10, containLabel: true },
-      xAxis: { type: 'category', data: months, axisLabel: { interval: 0, formatter: monthTick(months.length) } },
+      xAxis: { type: 'category', data: months, axisLabel: { interval: 0, formatter: monthTick(months, monthChart.getDom()) } },
       yAxis: { type: 'value', minInterval: 1, axisLabel: { formatter: (v) => fmt(v) } },
       series: [{
         name: state.show === 'money' ? 'dollars' : unit(), type: 'bar',

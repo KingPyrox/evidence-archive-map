@@ -86,12 +86,19 @@ export async function render(root, params) {
     const named = new Set(Object.entries(deg).sort((a, b) => b[1] - a[1]).slice(0, LABELS).map(([id]) => id));
     const scope = state.case === ALL ? 'All cases' : state.case === TABLES ? 'The lobbying tables' : idx.byId[state.case].title;
     caption(root, 'm-chart', `${esc(scope)}: ${view.nodes.length} items and ${view.edges.length} connections${state.layers.size ? '' : '. Tick a layer under the map to draw connections'}.`);
-    // the key wraps onto as many rows as it needs, so no entry is cut off on a phone
+    // the key wraps onto as many rows as it needs, so no entry is cut off on a phone (and again after a resize)
     const keyTypes = TYPES.filter((t) => present.has(t));
+    const rowsOfKey = () => {
+      const room = c.getDom().clientWidth - 16;
+      let n = 1;
+      let x = 0;
+      keyTypes.forEach((t) => { const w = 42 + textWidth(NODE_TYPES[t].label); if (x && x + w > room) { n += 1; x = 0; } x += w; });
+      return n;
+    };
     const room = c.getDom().clientWidth - 16;
-    let keyRows = 1;
-    let x = 0;
-    keyTypes.forEach((t) => { const w = 42 + textWidth(NODE_TYPES[t].label); if (x && x + w > room) { keyRows += 1; x = 0; } x += w; });
+    // room kept under the network for the key; names near the bottom stay above it
+    let keyRoom = 16 + rowsOfKey() * 24;
+    c.refit = () => { keyRoom = 16 + rowsOfKey() * 24; c.setOption({ series: [{ bottom: keyRoom, label: { width: Math.min(150, Math.round((c.getDom().clientWidth - 16) / 2.5)) } }] }); };
     const nodes = view.nodes.map((n) => ({
       id: n.id,
       name: n.label,
@@ -109,7 +116,7 @@ export async function render(root, params) {
         type: 'graph',
         layout: 'force',
         top: 20,
-        bottom: 16 + keyRows * 22,
+        bottom: keyRoom,
         left: 12,
         right: 12,
         roam: true,
@@ -148,7 +155,7 @@ export async function render(root, params) {
           const out = { hideOverlap: true };
           if (r.x + r.width > W - 4) Object.assign(out, p.rect.x - 4 - r.width >= 4 ? { x: p.rect.x - 4, align: 'right' } : { x: Math.max(4, W - 4 - r.width), align: 'left' });
           if (r.y < 4) out.dy = 4 - r.y;
-          else if (r.y + r.height > H - 4) out.dy = H - 4 - r.y - r.height;
+          else if (r.y + r.height > H - keyRoom + 4) out.dy = H - keyRoom + 4 - r.y - r.height;
           return out;
         },
         emphasis: { focus: 'adjacency', lineStyle: { width: 2.5 }, label: { show: true } },

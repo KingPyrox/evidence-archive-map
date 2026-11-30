@@ -28,25 +28,43 @@ export function textWidth(text, size = 12) {
 }
 
 // How many lines `text` takes at `width` px, so a chart can grow to fit wrapped labels instead of cutting them.
+// A word wider than the line is split across lines, as the chart does on narrow screens.
 export function lines(text, width, size = 12) {
   pen.font = `${size}px ${FONT}`;
   let n = 1;
   let line = '';
-  for (const w of String(text).split(' ')) {
+  for (const w of String(text).split(/\s+/).filter(Boolean)) {
     const next = line ? `${line} ${w}` : w;
-    if (line && pen.measureText(next).width > width) { n += 1; line = w; } else line = next;
+    if (pen.measureText(next).width <= width) { line = next; continue; }
+    if (line) n += 1;
+    const ww = pen.measureText(w).width;
+    if (ww > width) { n += Math.ceil(ww / width) - 1; line = ''; } else line = w;
   }
   return n;
+}
+
+// Height of a chart key (legend) at the top of a chart `width` px wide: it wraps onto more rows on narrow screens,
+// so the bars or plot below it start lower instead of running under it.
+export function keyHeight(names, width) {
+  let rows = 1;
+  let x = 0;
+  for (const n of names) {
+    const w = 25 + 5 + textWidth(n) + 10;
+    if (x && x + w > width - 10) { rows += 1; x = 0; }
+    x += w;
+  }
+  return rows * 24 + 6;
 }
 
 // Horizontal bars with each full name on its own line above its bar, as newsrooms do on phones, so no name is cut.
 // `bar` is the bar (or bar group) thickness. Sets the chart height to fit and returns grid, axes and barWidth to
 // spread into setOption. Values go in bar labels, so the value axis is hidden.
-// `head` leaves room above the bars for a key.
-export function namedBars(c, names, { bar = 14, right = 70, head = 0 } = {}) {
+// `key` lists the names in the chart's key, so room is left above the bars for however many rows it wraps onto.
+export function namedBars(c, names, { bar = 14, right = 70, key = [] } = {}) {
   const fit = () => {
     const width = Math.max(120, c.getDom().clientWidth - 12);
     const most = Math.max(1, ...names.map((n) => lines(n, width)));
+    const head = key.length ? keyHeight(key, c.getDom().clientWidth) : 0;
     const top = head + Math.max(2, Math.ceil(most * 7.5));
     c.getDom().style.height = `${names.length * (bar + 12 + most * 15) + top + 4}px`;
     return { width, top };
@@ -107,9 +125,32 @@ function dataLink(el, c) {
   src.append(btn);
 }
 
+// Layouts drawn by a page itself (not a chart) that depend on the page width; cleared when the page changes.
+const relayouts = new Set();
+export function onResize(fn) { relayouts.add(fn); }
+
 export function disposeAll() {
   live.forEach((c) => c.dispose());
   live.clear();
+  relayouts.clear();
 }
 
-window.addEventListener('resize', () => live.forEach((c) => { c.fitNames?.(); c.resize(); }));
+// When the window gets wider or narrower, every chart lays itself out again for the new width: wrapped names,
+// key rows, flow-chart heights. `refit` is a chart's own re-layout; height-only changes (a phone's address bar) skip it.
+let lastWidth = document.documentElement.clientWidth;
+let pending = 0;
+window.addEventListener('resize', () => {
+  cancelAnimationFrame(pending);
+  pending = requestAnimationFrame(() => {
+    const w = document.documentElement.clientWidth;
+    const changed = w !== lastWidth;
+    lastWidth = w;
+    live.forEach((c) => {
+      if (c.isDisposed()) return;
+      // resize first: until it does, the old canvas can hold a chart's grid or flex cell at the old width
+      c.resize();
+      if (changed) { c.fitNames?.(); c.refit?.(); c.resize(); }
+    });
+    if (changed) relayouts.forEach((fn) => fn());
+  });
+});

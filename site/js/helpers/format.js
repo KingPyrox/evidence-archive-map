@@ -51,10 +51,31 @@ export function monthRange(first, last) {
 }
 
 // Axis label for a month slot: month names on a short range, only the year (each January) on a long one.
-export const monthTick = (count) => (v, i) => {
-  const jan = i === 0 || v.endsWith('-01');
-  if (count > 18) return jan ? v.slice(0, 4) : '';
-  return new Date(`${v}-15T12:00:00`).toLocaleDateString('en-CA', jan ? { month: 'short', year: 'numeric' } : { month: 'short' });
+// Pass the chart's box and labels are thinned to fit its current width (every 2nd, 3rd... month, or every 2nd...
+// year), so they never run into each other on a phone. The chart re-reads the width when the window is resized.
+const pen = document.createElement('canvas').getContext('2d');
+const monthName = (v, year) => new Date(`${v}-15T12:00:00`).toLocaleDateString('en-CA', year ? { month: 'short', year: 'numeric' } : { month: 'short' });
+export const monthTick = (months, box) => {
+  const long = months.length > 18;
+  const at = (i) => Number(months[i].slice(5, 7)) - 1;
+  return (v, i) => {
+    const slot = Math.max(1, (box ? box.clientWidth - 60 : 1e4) / months.length);
+    pen.font = '12px system-ui, Segoe UI, Roboto, Arial, sans-serif';
+    const room = (s) => pen.measureText(s).width + 10;
+    // a label every `step` months (long ranges: every `step` years, each January); the first slot gets one too
+    // when the next label is far enough away, and the first label shown always carries the year
+    const step = long
+      ? 12 * ([1, 2, 5, 10].find((k) => k * 12 * slot >= room('2026')) || 10)
+      : [1, 2, 3, 4, 6, 12].find((k) => k * slot >= Math.max(...months.map((m) => room(monthName(m, true))))) || 12;
+    const y0 = Number(months[0].slice(0, 4));
+    const on = (j) => (long ? at(j) === 0 && ((Number(months[j].slice(0, 4)) - y0) * 12) % step === 0 : at(j) % step === 0);
+    const firstOn = months.findIndex((_, j) => on(j));
+    const shown = (j) => on(j) || (j === 0 && (firstOn < 0 || firstOn * slot >= room(long ? '2026' : monthName(months[0], true))));
+    if (!shown(i)) return '';
+    const first = shown(0) ? 0 : firstOn;
+    if (long) return v.slice(0, 4);
+    return monthName(v, i === first || at(i) === 0);
+  };
 };
 
 // perPerson(901143051) -> 'about $22 for every person in Canada'. Below 10 million the share is a few cents, which
