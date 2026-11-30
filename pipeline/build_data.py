@@ -41,8 +41,20 @@ def check(name, expected, actual, note=""):
     return ok
 
 
+LINKS = {}  # archive path of a .link file -> the download it points to (filled by inventory)
+
+
 def gh(path):
-    return BLOB + quote(path)
+    return LINKS.get(path) or BLOB + quote(path)
+
+
+def read_link(path):
+    """The archive's .link files (tools/build_cases.py): line 1 is a download URL, line 2 an optional size label.
+    They stand in for files too big for the repo, such as a ZIP kept on the archive's Releases page."""
+    lines = [l.strip() for l in path.read_text(encoding="utf-8-sig").splitlines()]
+    if not lines or not re.match(r"https?://", lines[0]):
+        return None
+    return lines[0], lines[1] if len(lines) > 1 else ""
 
 
 def slug(s):
@@ -151,8 +163,13 @@ def inventory(src, cases):
             continue
         rel = p.relative_to(src).as_posix()
         top = rel.split("/")[0]
+        link = read_link(p) if p.suffix.lower() == ".link" else None
+        if link:
+            LINKS[rel] = link[0]
         item = {"path": rel, "size": p.stat().st_size, "ext": p.suffix.lower().lstrip("."),
-                "case": CASE_BY_FOLDER.get(top), "url": gh(rel), "raw": RAW + quote(rel)}
+                "case": CASE_BY_FOLDER.get(top), "url": gh(rel), "raw": link[0] if link else RAW + quote(rel)}
+        if link:
+            item.update(external=True, size_label=link[1])
         try:
             if p.suffix.lower() == ".zip" and "assets/zips" not in rel:
                 with zipfile.ZipFile(p) as z:
@@ -198,9 +215,10 @@ LOBBY_FILES = {
     "dataset:lobby-telesat": "Tables/Lobbying Registry - Telesat - 2026.xlsx",
     "dataset:lobby-roshel": "Tables/Roshel - 2026- Lobbying Records.xlsx",
     "dataset:lobby-stelco": "Tables/Stelco - 2026 - Lobbying Records.xlsx",
+    "dataset:lobby-ecostrat": "Tables/Lobbying Registry-2025-2026-Ecostrat.xlsx",
 }
 LOBBY_NAMES = {"dataset:lobby-drones": "Drones", "dataset:lobby-telesat": "Telesat",
-               "dataset:lobby-roshel": "Roshel", "dataset:lobby-stelco": "Stelco"}
+               "dataset:lobby-roshel": "Roshel", "dataset:lobby-stelco": "Stelco", "dataset:lobby-ecostrat": "Ecostrat"}
 # Both export layouts: the first (header on row 10) and the one from November 2026 (header on row 12, with
 # Lobbying Subject, one Record ID column and the officer who filed the report).
 HEAD_KEYS = {

@@ -34,7 +34,8 @@ export function month(s) {
 }
 
 export const bytes = (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(1)} MB` : n >= 1e3 ? `${(n / 1e3).toFixed(0)} KB` : `${n} B`);
-export const fileName = (p) => p.split('/').pop();
+// A .link file stands in for a download kept outside the archive's repo, so its name is shown without '.link'.
+export const fileName = (p) => p.split('/').pop().replace(/\.link$/i, '');
 
 // Every month from first to last ('YYYY-MM'), so a month axis has a slot for empty months and gaps look like gaps.
 export function monthRange(first, last) {

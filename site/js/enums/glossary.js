@@ -28,4 +28,13 @@ export const GLOSSARY = {
   claims: { word: 'Claims against the Crown', means: 'Money the government paid to settle lawsuits and other claims made against it. Volume III of the Public Accounts lists each payment.' },
   deficit: { word: 'Deficit', means: 'How much more the government spent in a year than it took in. The accumulated deficit is all the yearly gaps added up over time.' },
   statutory: { word: 'Statutory spending', means: 'Spending that a law already allows, so Parliament does not vote on it each year. Interest on the debt is one example.' },
+  commitment: { word: 'Commitment', means: 'Money a government or company says it will give, often over several years. It is a promise, not a payment.' },
+  'riding-association': { word: 'Riding association', means: "A political party's local branch in one federal riding. People can donate to it, and Elections Canada lists each donation." },
+  registrant: { word: 'Registrant', means: 'The person who files a lobbying registration and is responsible for it, often the company\'s top officer.' },
+  'carbon-credit': { word: 'Carbon removal credit', means: 'A certificate saying one tonne of carbon dioxide was taken out of the air. Companies buy them to balance out their own pollution.' },
+  'ocean-alkalinity': { word: 'Ocean alkalinity enhancement', means: 'Adding minerals to seawater so the ocean can take more carbon dioxide out of the air and store it.' },
+  'blind-trust': { word: 'Blind trust', means: 'An arrangement where someone else manages a public office holder\'s investments, and the office holder is not told what is in it.' },
+  'sovereign-fund': { word: 'Sovereign wealth fund', means: "A fund owned by a country's government that invests the country's money in companies and other assets." },
+  lidar: { word: 'LiDAR', means: 'A tool that measures distance or wind speed with laser light. Floating LiDAR buoys measure wind far out at sea.' },
+  'ethics-commissioner': { word: 'Ethics Commissioner', means: 'The independent officer of Parliament who applies the conflict of interest rules to MPs and federal office holders, and keeps their public disclosures.' },
 };

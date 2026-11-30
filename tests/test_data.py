@@ -43,12 +43,20 @@ class DataContract(unittest.TestCase):
             self.assertIn(e.get("layer") or "evidence", layers)
 
     def test_every_evidence_edge_cites_an_archive_file(self):
-        paths = {f["path"] for f in self.src["files"]}
+        files = {f["path"]: f for f in self.src["files"]}
         for e in self.g["edges"]:
             if e.get("layer") in (None, "lobbying"):
                 self.assertIn("src", e, e["label"])
-                self.assertIn(e["src"]["doc"], paths, e["label"])
-                self.assertTrue(e["src"]["github"].startswith("https://github.com/Vesper-Digital/Evidence-Archive/blob/main/"))
+                self.assertIn(e["src"]["doc"], files, e["label"])
+                # a .link file cites the download it points to; every other file its page in the archive
+                want = files[e["src"]["doc"]]["url"] if e["src"]["doc"].endswith(".link") else "https://github.com/Vesper-Digital/Evidence-Archive/blob/main/"
+                self.assertTrue(e["src"]["github"].startswith(want), e["label"])
+
+    def test_link_files_point_at_their_download(self):
+        for f in self.src["files"]:
+            if f["ext"] == "link":
+                self.assertTrue(f.get("external"), f["path"])
+                self.assertTrue(f["url"].startswith("https://") and "/blob/" not in f["url"], f["path"])
 
     def test_money_edges_have_a_plain_description(self):
         for e in self.g["edges"]:

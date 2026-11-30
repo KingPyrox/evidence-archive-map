@@ -13,6 +13,7 @@ export const NODE_TYPES = {
   publisher: { label: 'Publisher', color: '#8b8b8b', symbol: 'emptyRoundRect' },
   'lobby-client': { label: 'Lobbying client', color: '#d97706', symbol: 'emptyPin' },
   institution: { label: 'Institution named in lobbying records', color: '#2e90fa', symbol: 'emptyCircle' },
+  party: { label: 'Political party or riding association', color: '#c026d3', symbol: 'arrow' },
 };
 
 // Kinds of money. The money page shows each kind on its own, because amounts of different kinds
@@ -23,6 +24,8 @@ export const MONEY_KINDS = {
   grant: { label: 'Grants', help: 'Money paid to an organization over the period shown, often several years.' },
   proposal: { label: 'Proposed, not yet spent', help: 'Money a federal budget proposes to spend in future years.' },
   contract: { label: 'Contracts, the most they could be worth', help: 'Announced contract ceilings. The amount actually paid can be lower.' },
+  commitment: { label: 'Promised in an announcement', help: 'Money the government said it will give, often over several years. A promise is not a payment.' },
+  donation: { label: 'Donations to a political party', help: 'Money one person gave to a party or a riding association, as reported to Elections Canada.' },
 };
 
 export const EDGE_KINDS = {
@@ -51,6 +54,7 @@ export const DATASET_COLORS = {
   'dataset:lobby-telesat': '#1d4ed8',
   'dataset:lobby-roshel': '#047857',
   'dataset:lobby-stelco': '#7c3aed',
+  'dataset:lobby-ecostrat': '#0e7490',
 };
 
 // Colours for lobbying tables the archive adds later, in order.

@@ -7,7 +7,9 @@
     "tim": "Tim Caulfied  Government Funded Misinformation Guru Who Got It Wrong",
     "brk": "Who Runs Canada_Brookfield Corp",
     "tbl": "Tables",
-    "nsr": "NSIRA - Reviews CSIS and the breach of laws"
+    "nsr": "NSIRA - Reviews CSIS and the breach of laws",
+    "eco": "Ecostrat- Liberal Insiders",
+    "cwb": "THE CARNEY WEB - Blue Finance, Private Money"
   },
   "cases": [
     {
@@ -89,6 +91,28 @@
       "datasets": [
         "dataset:nsira-reports"
       ]
+    },
+    {
+      "id": "case:ecostrat-liberal-insiders",
+      "folder": "@eco",
+      "title": "Ecostrat Liberal Insiders",
+      "headline": "The Green Grift EXPLAINED! The Green Scam and the Lack of Ethics.",
+      "date": "2026-11-27",
+      "video": "YPbcVU-BaS8",
+      "summary": "Ecostrat Inc., a company whose CEO Jordan Solomon is registered to lobby the federal government, got a $630,000 National Research Council grant from September 2025. The case also holds Elections Canada records of donations to the Liberal Party and its Toronto Centre riding association, and the registry's list of 63 Ecostrat lobbying records (2025-26).",
+      "datasets": [
+        "dataset:lobby-ecostrat"
+      ]
+    },
+    {
+      "id": "case:the-carney-web-blue-finance-private-money",
+      "folder": "@cwb",
+      "title": "The Carney Web: Blue Finance, Private Money",
+      "headline": "THE CARNEY WEB & Blue Finance, Private Money EXPOSED!",
+      "date": "2026-11-30",
+      "video": "kVoZo-WoC08",
+      "summary": "Vesper's livestream on Diana Fox Carney, named Canada's Ocean Envoy in September 2026, and companies linked to her and Mark Carney's disclosed holdings and income: Stripe and its carbon-removal buyer Frontier, TechMet, General Atlantic, and the federal grants, contracts and lobbying around them. The case's files are a 99.8 MB ZIP (a presentation and 17 PDFs) kept on the archive's Releases page. Vesper's own notes say several links are historical or indirect, and that a grant's value is not proof it was paid.",
+      "datasets": []
     }
   ],
   "nodes": [
@@ -521,6 +545,211 @@
       "type": "dataset",
       "label": "NSIRA reports in the archive",
       "summary": "Seven NSIRA PDFs: the annual reports for 2019 to 2024, and Review 24-05 on CSIS's use of the justification framework (released under the Access to Information Act, with parts blacked out)."
+    },
+    {
+      "id": "org:nrc",
+      "type": "government",
+      "label": "National Research Council",
+      "full": "National Research Council Canada",
+      "aliases": [
+        "National Research Council (NRC)",
+        "National Research Council Canada"
+      ]
+    },
+    {
+      "id": "org:nrcan",
+      "type": "government",
+      "label": "Natural Resources Canada",
+      "aliases": [
+        "Natural Resources Canada (NRCan)",
+        "Natural Resources Canada",
+        "Department of Natural Resources"
+      ]
+    },
+    {
+      "id": "org:acoa",
+      "type": "government",
+      "label": "ACOA",
+      "full": "Atlantic Canada Opportunities Agency",
+      "aliases": [
+        "Atlantic Canada Opportunities Agency (ACOA)",
+        "Atlantic Canada Opportunities Agency"
+      ]
+    },
+    {
+      "id": "org:dfo",
+      "type": "government",
+      "label": "Fisheries and Oceans Canada",
+      "aliases": [
+        "Fisheries and Oceans Canada (DFO)",
+        "Fisheries and Oceans Canada",
+        "Department of Fisheries and Oceans"
+      ]
+    },
+    {
+      "id": "org:feddev",
+      "type": "government",
+      "label": "FedDev Ontario",
+      "full": "Federal Economic Development Agency for Southern Ontario",
+      "aliases": [
+        "Federal Economic Development Agency for Southern Ontario (FedDev)",
+        "Federal Economic Development Agency for Southern Ontario"
+      ]
+    },
+    {
+      "id": "client:ecostrat-inc",
+      "type": "company",
+      "label": "Ecostrat Inc.",
+      "summary": "Company named on an NRC grant record and on a lobbying registration filed by its CEO, Jordan Solomon. The lobbying registry also files records under the name \"Ecostrat\"; this site keeps the two names apart, as the registry wrote them."
+    },
+    {
+      "id": "person:jordan-solomon",
+      "type": "person",
+      "label": "Jordan Solomon",
+      "summary": "CEO of Ecostrat Inc. and the registrant on its lobbying registration of October 14, 2026."
+    },
+    {
+      "id": "person:evan-solomon",
+      "type": "person",
+      "label": "Evan Solomon",
+      "summary": "The case's file names say \"while Evan is in Cabinet\" and \"lobbying Evan's office\". The files themselves show his donations to the Liberal Party and a Guardian headline about him and Mark Carney. They do not state his job or how he is related to Jordan Solomon."
+    },
+    {
+      "id": "person:tammy-quinn",
+      "type": "person",
+      "label": "Tammy Quinn",
+      "summary": "Name on an Elections Canada donation record. The archive's file is called \"Patty Quinn - Evan Solomon's Wife Donations to Liberals\", but the record itself says Tammy Quinn and does not name a spouse."
+    },
+    {
+      "id": "party:toronto-centre-fla",
+      "type": "party",
+      "label": "Toronto Centre Federal Liberal Association",
+      "summary": "The Liberal Party's riding association in Toronto Centre (Elections Canada recipient ID 54870)."
+    },
+    {
+      "id": "party:liberal",
+      "type": "party",
+      "label": "Liberal Party of Canada"
+    },
+    {
+      "id": "claim:ecostrat-cabinet",
+      "type": "claim",
+      "label": "AI grant \"while Evan is in Cabinet\"",
+      "summary": "File-name claim. The grant record shows NRC agreed to give Ecostrat Inc. $630,000 from September 1, 2025. The files in this case do not show Evan Solomon's cabinet post or any part he had in the grant."
+    },
+    {
+      "id": "claim:ecostrat-office",
+      "type": "claim",
+      "label": "Jordan Solomon \"lobbying Evan's office\"",
+      "summary": "File-name claim. The image marks FedDev Ontario, one of 26 institutions on Ecostrat Inc.'s lobbying registration. The files in this case do not say who FedDev Ontario reports to."
+    },
+    {
+      "id": "person:diana-carney",
+      "type": "person",
+      "label": "Diana Fox Carney",
+      "summary": "Canada's Ocean Envoy and chair of the 2027 Our Ocean Conference in Halifax from September 16, 2026, an unpaid role. Mark Carney's ethics profile lists shares and share options in TechMet for his spouse, and contract income from General Atlantic."
+    },
+    {
+      "id": "program:our-ocean-2027",
+      "type": "program",
+      "label": "Our Ocean Conference 2027 (Halifax)",
+      "summary": "Conference where partners make voluntary commitments for the ocean. The Globe reports US$176.7B in such commitments since 2014, according to WRI. A commitment is not a payment."
+    },
+    {
+      "id": "company:planetary",
+      "type": "company",
+      "label": "Planetary Technologies",
+      "summary": "Planetary Technologies Inc., Dartmouth, Nova Scotia. Removes carbon by adding alkaline material to ocean water, and sells the removal as carbon credits."
+    },
+    {
+      "id": "company:frontier",
+      "type": "company",
+      "label": "Frontier",
+      "summary": "Gathers demand from corporate buyers and arranges carbon removal purchases for them. Its disclosures describe it as a Stripe-owned operation."
+    },
+    {
+      "id": "company:stripe",
+      "type": "company",
+      "label": "Stripe",
+      "summary": "Payments company. Mark Carney's ethics disclosure lists Stripe shares among the assets put in a blind trust. Stripe Payments Canada Ltd is registered to lobby the federal government. Stripe owns Frontier."
+    },
+    {
+      "id": "company:techmet",
+      "type": "company",
+      "label": "TechMet",
+      "summary": "TechMet Limited, company 652433 in Ireland's company register. Its annual return dated September 30, 2025 lists Diana Carney with 79 ordinary shares."
+    },
+    {
+      "id": "company:general-atlantic",
+      "type": "company",
+      "label": "General Atlantic",
+      "summary": "Investment firm. Diana Carney's ethics disclosure lists contract income from it; the amount is not disclosed."
+    },
+    {
+      "id": "company:beyondnetzero",
+      "type": "company",
+      "label": "BeyondNetZero",
+      "summary": "General Atlantic's climate investment fund."
+    },
+    {
+      "id": "company:venterra",
+      "type": "company",
+      "label": "Venterra Group",
+      "summary": "Offshore wind services group. Gavin & Doherty Geosolutions and Partrac belong to it."
+    },
+    {
+      "id": "company:gdg",
+      "type": "company",
+      "label": "Gavin & Doherty Geosolutions",
+      "summary": "Part of the Venterra group. Wrote an offshore wind report for Natural Resources Canada."
+    },
+    {
+      "id": "company:qia",
+      "type": "company",
+      "label": "Qatar Investment Authority",
+      "summary": "Qatar's sovereign wealth fund. Announced an investment in TechMet and a commitment to General Atlantic."
+    },
+    {
+      "id": "org:wri",
+      "type": "international",
+      "label": "World Resources Institute",
+      "full": "World Resources Institute (WRI)",
+      "summary": "Research group. The Globe and Mail calls it the conference secretariat. David Blood chairs it."
+    },
+    {
+      "id": "person:david-blood",
+      "type": "person",
+      "label": "David Blood",
+      "summary": "Chair of the World Resources Institute, and a founding and senior partner of Generation Investment Management."
+    },
+    {
+      "id": "company:generation",
+      "type": "company",
+      "label": "Generation Investment Management"
+    },
+    {
+      "id": "org:orraa",
+      "type": "international",
+      "label": "ORRAA",
+      "full": "Ocean Risk and Resilience Action Alliance",
+      "summary": "Ocean Risk and Resilience Action Alliance. Canada has been a member since it started in 2019."
+    },
+    {
+      "id": "program:wind-west",
+      "type": "program",
+      "label": "Wind West (offshore wind, Nova Scotia)"
+    },
+    {
+      "id": "person:michael-cooper",
+      "type": "person",
+      "label": "Michael Cooper",
+      "summary": "Member of Parliament who asked at the House Ethics Committee about undisclosed investors in a Brookfield fund."
+    },
+    {
+      "id": "claim:carney-web",
+      "type": "claim",
+      "label": "\"The Carney Web\"",
+      "summary": "The livestream's title. Vesper traces how Diana and Mark Carney's disclosed holdings and income connect to companies in ocean and climate finance. Vesper's own notes say a grant's value is not proof it was paid, the Brazilian Nickel link is historical, and QIA's commitment to General Atlantic is not set aside for BeyondNetZero or Venterra."
     }
   ],
   "edges": [
@@ -1380,6 +1609,566 @@
         "loc": "chapters 1 to 3",
         "quote": "Chapter 1, The first warnings (June 2025). Chapter 2, Surveillance & data (May 2026). Chapter 3, The legal exception (October 2026)."
       }
+    },
+    {
+      "from": "org:nrc",
+      "to": "client:ecostrat-inc",
+      "label": "Grant $630,000 (Sept 1, 2025 to Mar 29, 2027)",
+      "kind": "data",
+      "src": {
+        "doc": "@eco/Images/Ecostrat Ai Grant while Evan is in Cabinet.jpg",
+        "loc": "grant record 172-2025-2026-Q2-1034440",
+        "quote": "Ratings IQ: Enabling and Expanding IBRA's Product Deployment Platform. Industrial Research Assistance Program - Contributions to Firms."
+      },
+      "amount": 630000,
+      "money": "NRC grant to Ecostrat Inc. for an AI project, 2025 to 2027",
+      "money_kind": "grant"
+    },
+    {
+      "from": "person:jordan-solomon",
+      "to": "client:ecostrat-inc",
+      "label": "CEO; filed lobbying registration 963383-384267-3 (Oct 14, 2026)",
+      "kind": "data",
+      "src": {
+        "doc": "@eco/Images/Jordan Solomon, lobbying Evan's office.jpg",
+        "loc": "left card",
+        "quote": "Jordan Solomon • CEO"
+      }
+    },
+    {
+      "from": "client:ecostrat-inc",
+      "to": "org:feddev",
+      "label": "On the registration of Oct 14, 2026 (one of 26 institutions)",
+      "kind": "data",
+      "src": {
+        "doc": "@eco/Images/Jordan Solomon, lobbying Evan's office.jpg",
+        "loc": "left card, institution marked in red",
+        "quote": "Engaging with the federal government on the development and implementation of policies and programs to fund or promote the growth of Canada's biofuels sector."
+      }
+    },
+    {
+      "from": "person:jordan-solomon",
+      "to": "party:toronto-centre-fla",
+      "label": "Donation $1,750 (Mar 31, 2025)",
+      "kind": "data",
+      "src": {
+        "doc": "@eco/Images/Jordan Solomon.jpg",
+        "loc": "Elections Canada record, as submitted"
+      },
+      "amount": 1750,
+      "money": "Jordan Solomon to the Toronto Centre Federal Liberal Association",
+      "money_kind": "donation"
+    },
+    {
+      "from": "person:tammy-quinn",
+      "to": "party:toronto-centre-fla",
+      "label": "Donation $1,750 (Apr 15, 2025)",
+      "kind": "data",
+      "src": {
+        "doc": "@eco/Images/Patty Quinn - Evan Solomon's Wife Donations to Liberals.jpg",
+        "loc": "Elections Canada record, as submitted",
+        "quote": "Quinn, Tammy"
+      },
+      "amount": 1750,
+      "money": "Tammy Quinn to the Toronto Centre Federal Liberal Association",
+      "money_kind": "donation"
+    },
+    {
+      "from": "party:toronto-centre-fla",
+      "to": "party:liberal",
+      "label": "Riding association of the Liberal Party",
+      "kind": "data",
+      "src": {
+        "doc": "@eco/Images/Jordan Solomon.jpg",
+        "loc": "Original published fields",
+        "quote": "Political party of recipient: Liberal Party of Canada"
+      }
+    },
+    {
+      "from": "person:evan-solomon",
+      "to": "party:liberal",
+      "label": "16 donations in the screenshot, Jun 5, 2025 to Jun 5, 2026: $2,264.99 in total",
+      "kind": "computed",
+      "src": {
+        "doc": "@eco/Images/Evan Solomon Contributions to Liberals.png",
+        "loc": "the 16 rows in the screenshot, added up by this site"
+      },
+      "amount": 2264.99,
+      "money": "Evan Solomon to the Liberal Party, 16 donations in the screenshot added up",
+      "money_kind": "donation"
+    },
+    {
+      "from": "person:evan-solomon",
+      "to": "person:carney",
+      "label": "Guardian headline: an art sale to Mark Carney",
+      "kind": "stated",
+      "src": {
+        "doc": "@eco/Images/Carney & Solomon 2015.jpg",
+        "loc": "Guardian article (the file name says 2015)",
+        "quote": "Canadian journalist sacked in scandal involving art sale to Mark Carney"
+      }
+    },
+    {
+      "from": "client:ecostrat-inc",
+      "to": "claim:ecostrat-cabinet",
+      "label": "The grant the file name is about",
+      "kind": "stated",
+      "src": {
+        "doc": "@eco/Images/Ecostrat Ai Grant while Evan is in Cabinet.jpg",
+        "loc": "file name"
+      }
+    },
+    {
+      "from": "person:evan-solomon",
+      "to": "claim:ecostrat-cabinet",
+      "label": "Named in the file name",
+      "kind": "stated",
+      "src": {
+        "doc": "@eco/Images/Ecostrat Ai Grant while Evan is in Cabinet.jpg",
+        "loc": "file name"
+      }
+    },
+    {
+      "from": "person:jordan-solomon",
+      "to": "claim:ecostrat-office",
+      "label": "Registrant on the registration shown",
+      "kind": "stated",
+      "src": {
+        "doc": "@eco/Images/Jordan Solomon, lobbying Evan's office.jpg",
+        "loc": "file name"
+      }
+    },
+    {
+      "from": "org:feddev",
+      "to": "claim:ecostrat-office",
+      "label": "Institution marked in the image",
+      "kind": "stated",
+      "src": {
+        "doc": "@eco/Images/Jordan Solomon, lobbying Evan's office.jpg",
+        "loc": "file name; institution marked in red"
+      }
+    },
+    {
+      "from": "person:carney",
+      "to": "person:diana-carney",
+      "label": "Spouse (Mark Carney's ethics profile)",
+      "kind": "stated",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: slide 14; documents/ethics-spouse.pdf",
+        "quote": "The Prime Minister's public ethics profile lists shares and share options in TechMet Ltd. for his spouse."
+      }
+    },
+    {
+      "from": "person:diana-carney",
+      "to": "program:our-ocean-2027",
+      "label": "Ocean Envoy and conference chair from Sept 16, 2026 (unpaid)",
+      "kind": "stated",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: story edition p. 9; slide 3; documents/Globe.pdf pp. 1-2",
+        "quote": "On September 16, 2026, Diana became Canada's Ocean Envoy and chair of the 2027 Our Ocean Conference."
+      }
+    },
+    {
+      "from": "org:wri",
+      "to": "program:our-ocean-2027",
+      "label": "Conference secretariat (Globe report)",
+      "kind": "stated",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: slide 31; documents/Globe.pdf p. 2"
+      }
+    },
+    {
+      "from": "person:diana-carney",
+      "to": "org:wri",
+      "label": "Meeting with PMO staff and WRI before her appointment (Aug 6, 2026, Globe report)",
+      "kind": "stated",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: slide 31; documents/Globe.pdf p. 2",
+        "quote": "Reported meeting, not evidence Blood personally attended."
+      }
+    },
+    {
+      "from": "org:goc",
+      "to": "org:orraa",
+      "label": "Promised CAD$14M over 4 years, at COP31 (Nov 13, 2026)",
+      "kind": "stated",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: slide 27",
+        "url": "https://oceanriskalliance.org/news/orraa-secures-cad14m-from-government-of-canada/",
+        "quote": "ORRAA has secured CAD$14 million in funding commitments over 4 years from the Government of Canada."
+      },
+      "amount": 14000000,
+      "money": "Canada's promise to ORRAA, over 4 years",
+      "money_kind": "commitment"
+    },
+    {
+      "from": "org:orraa",
+      "to": "program:our-ocean-2027",
+      "label": "Canada links its ORRAA promise to the conference",
+      "kind": "stated",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: story edition p. 14"
+      }
+    },
+    {
+      "from": "person:carney",
+      "to": "company:stripe",
+      "label": "Stripe shares, put in a blind trust (ethics disclosure)",
+      "kind": "stated",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: slide 10; documents/stripe-annex.pdf p. 1",
+        "quote": "The annex lists Stripe shares among assets transferred to a blind trust."
+      }
+    },
+    {
+      "from": "company:stripe",
+      "to": "company:frontier",
+      "label": "Owns Frontier (Frontier's disclosures)",
+      "kind": "stated",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: slide 8; documents/Frontier Disclosures..pdf p. 1"
+      }
+    },
+    {
+      "from": "company:frontier",
+      "to": "company:planetary",
+      "label": "Arranged US$31.3M of carbon removal purchases for its buyers, 2026 to 2030",
+      "kind": "stated",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: slide 8",
+        "url": "https://frontierclimate.com/portfolio/planetary",
+        "quote": "115,211 contracted tonnes. Not Stripe's revenue."
+      }
+    },
+    {
+      "from": "company:stripe",
+      "to": "company:planetary",
+      "label": "Named as a buyer of its verified carbon credits (2025)",
+      "kind": "stated",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: slide 8; documents/Planetary.pdf p. 1"
+      }
+    },
+    {
+      "from": "org:acoa",
+      "to": "company:planetary",
+      "label": "Grant up to $1,500,000 (Apr 17, 2026 to Mar 31, 2027)",
+      "kind": "data",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: slide 6, record 276-2026-2027-Q1-00027",
+        "url": "https://search.open.canada.ca/grants/record/acoa-apeca,276-2026-2027-Q1-00027,current",
+        "quote": "The money is for buying materials for an ocean alkalinity enhancement project."
+      },
+      "amount": 1500000,
+      "money": "ACOA grant to Planetary for project materials, 2026-27",
+      "money_kind": "grant"
+    },
+    {
+      "from": "org:nrc",
+      "to": "company:planetary",
+      "label": "Grant $1,034,714 (Jan 1, 2026 to Jan 3, 2028)",
+      "kind": "data",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: slide 6, record 172-2025-2026-Q4-1040401",
+        "url": "https://search.open.canada.ca/grants/record/nrc-cnrc,172-2025-2026-Q4-1040401,current",
+        "quote": "to study staged leaching for ocean alkalinity enhancement"
+      },
+      "amount": 1034714,
+      "money": "NRC grant to Planetary for research, 2026 to 2028",
+      "money_kind": "grant"
+    },
+    {
+      "from": "org:nrc",
+      "to": "company:planetary",
+      "label": "Grant $990,000 (Jan 1, 2026 to Mar 25, 2027)",
+      "kind": "data",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: slide 6, record 172-2025-2026-Q4-1040408",
+        "url": "https://search.open.canada.ca/grants/record/nrc-cnrc,172-2025-2026-Q4-1040408,current",
+        "quote": "to lower operating costs for a calcium-based ocean alkalinity system that removes CO2"
+      },
+      "amount": 990000,
+      "money": "NRC grant to Planetary to cut operating costs, 2026-27",
+      "money_kind": "grant"
+    },
+    {
+      "from": "company:stripe",
+      "to": "org:goc",
+      "label": "Lobbying registration 986648 (Feb 10, 2026): carbon removal policy, 15 institutions",
+      "kind": "data",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: slide 7",
+        "url": "https://www.lobbycanada.gc.ca/app/secure/ocl/lrs/do/vwRg?cno=385625&regId=986648",
+        "quote": "Stripe asked Ottawa to include river and ocean alkalinity in carbon removal policy and address public procurement."
+      }
+    },
+    {
+      "from": "company:planetary",
+      "to": "org:fin",
+      "label": "Met Finance Canada (Jul 21, 2026)",
+      "kind": "data",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: slide 7, communication 695582",
+        "url": "https://www.lobbycanada.gc.ca/app/secure/ocl/lrs/do/cmmLgPblcVw?blnk=1&comlogId=695582",
+        "quote": "Ocean alkalinity project and policy considerations."
+      }
+    },
+    {
+      "from": "company:planetary",
+      "to": "org:pmo",
+      "label": "Met the Prime Minister's Office (Aug 6, 2026)",
+      "kind": "data",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: slide 7, communication 698969",
+        "url": "https://www.lobbycanada.gc.ca/app/secure/ocl/lrs/do/cmmLgPblcVw?comlogId=698969&lang=eng",
+        "quote": "Government procurement of carbon credits and policy considerations."
+      }
+    },
+    {
+      "from": "company:stripe",
+      "to": "org:fin",
+      "label": "Met Finance Canada (Oct 1, 2026)",
+      "kind": "data",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: slide 7, communication 711437",
+        "url": "https://www.lobbycanada.gc.ca/app/secure/ocl/lrs/do/cmmLgPblcVw?blnk=1&comlogId=711437",
+        "quote": "Carbon removal policy and tax incentives."
+      }
+    },
+    {
+      "from": "company:stripe",
+      "to": "org:pmo",
+      "label": "Met the Prime Minister's Office (Oct 1, 2026)",
+      "kind": "data",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: slide 7, communication 711438",
+        "url": "https://www.lobbycanada.gc.ca/app/secure/ocl/lrs/do/cmmLgPblcVw?blnk=1&comlogId=711438",
+        "quote": "Carbon removal policy and tax incentives."
+      }
+    },
+    {
+      "from": "person:diana-carney",
+      "to": "company:techmet",
+      "label": "79 ordinary shares (Irish annual return, Sept 30, 2025), plus share options",
+      "kind": "data",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: slide 14; documents/techmet-selected.pdf p. 3 (return p. 17)",
+        "quote": "Options disclosed separately."
+      }
+    },
+    {
+      "from": "company:qia",
+      "to": "company:techmet",
+      "label": "Announced a US$180M investment commitment (Aug 2024)",
+      "kind": "stated",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: slide 26",
+        "url": "https://qia.qa/en/Newsroom/Pages/QIA-to-Invest-%24180-Million-in-TechMet.aspx",
+        "quote": "QIA's $180M announcement and $120M note are not two additive investments."
+      }
+    },
+    {
+      "from": "company:general-atlantic",
+      "to": "person:diana-carney",
+      "label": "Contract income (ethics profile; amount not disclosed)",
+      "kind": "stated",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: slide 19; documents/ethics-spouse.pdf"
+      }
+    },
+    {
+      "from": "person:diana-carney",
+      "to": "company:beyondnetzero",
+      "label": "Advisory role (Toronto Climate Week release, May 14, 2026)",
+      "kind": "stated",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: slide 19",
+        "url": "https://lci.utoronto.ca/press-release-toronto-climate-week-2026-kicks-off-on-june-1-with-expanded-programming-and-featured-speakers-including-climate-expert-diana-fox-carney-and-toronto-mayor-olivia-chow/"
+      }
+    },
+    {
+      "from": "company:general-atlantic",
+      "to": "company:beyondnetzero",
+      "label": "Its climate investment fund",
+      "kind": "stated",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: slide 19"
+      }
+    },
+    {
+      "from": "company:beyondnetzero",
+      "to": "company:venterra",
+      "label": "Lead investor (Aug 1, 2023) in a £150M round with other investors",
+      "kind": "stated",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: slide 20",
+        "url": "https://www.generalatlantic.com/media-article/venterra-announces-cornerstone-investment-from-general-atlantics-beyondnetzero/",
+        "quote": "The £150M was a whole financing round (equity and debt), not the sum invested by General Atlantic alone."
+      }
+    },
+    {
+      "from": "company:qia",
+      "to": "company:general-atlantic",
+      "label": "US$500M commitment (May 11, 2026); not set aside for BeyondNetZero or Venterra",
+      "kind": "stated",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: slide 26",
+        "url": "https://www.generalatlantic.com/media-article/qia-and-general-atlantic-expand-strategic-partnership/"
+      }
+    },
+    {
+      "from": "company:venterra",
+      "to": "company:gdg",
+      "label": "Part of the Venterra group (report cover)",
+      "kind": "stated",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: slide 21; documents/Metocean_Assessment_for_Offshore_Wind_in_Atlantic_Canada.pdf p. 1"
+      }
+    },
+    {
+      "from": "org:nrcan",
+      "to": "company:gdg",
+      "label": "Contract $58,080.60 (Sept 18, 2023)",
+      "kind": "data",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: slide 21, record C-2023-2024-Q2-00360",
+        "url": "https://search.open.canada.ca/contracts/record/nrcan-rncan,C-2023-2024-Q2-00360",
+        "quote": "Data needs assessment for offshore wind in Atlantic Canada"
+      },
+      "amount": 58080.6,
+      "money": "NRCan contract: what data offshore wind in Atlantic Canada needs",
+      "money_kind": "contract"
+    },
+    {
+      "from": "org:nrcan",
+      "to": "program:wind-west",
+      "label": "Promised $100M for offshore wind in Nova Scotia, $5M of it for floating LiDAR buoys (Oct 15, 2026)",
+      "kind": "stated",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: slide 22",
+        "url": "https://www.canada.ca/en/natural-resources-canada/news/2026/10/canada-advances-wind-west-to-bring-major-new-clean-power-to-atlantic-canada.html",
+        "quote": "committed $100 million to advance offshore wind development in Nova Scotia"
+      },
+      "amount": 100000000,
+      "money": "Natural Resources Canada's promise for offshore wind in Nova Scotia",
+      "money_kind": "commitment"
+    },
+    {
+      "from": "person:david-blood",
+      "to": "org:wri",
+      "label": "Chair",
+      "kind": "stated",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: slide 31",
+        "url": "https://www.wri.org/profile/david-blood"
+      }
+    },
+    {
+      "from": "person:david-blood",
+      "to": "company:generation",
+      "label": "Founding and senior partner",
+      "kind": "stated",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: slide 31",
+        "url": "https://www.wri.org/profile/david-blood"
+      }
+    },
+    {
+      "from": "person:carney",
+      "to": "person:david-blood",
+      "label": "Portfolio Alignment Team (2021): Carney formed it, Blood contributed",
+      "kind": "stated",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: slide 31; documents/Measuring Portfolio Alignment Technical Supplement.pdf p. 3"
+      }
+    },
+    {
+      "from": "org:dfo",
+      "to": "org:wri",
+      "label": "4 transfer payments, 2021-22 to 2024-25: $2,155,175",
+      "kind": "data",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: slide 33; documents/Government Records-World Resources Institute_1_.pdf p. 3",
+        "quote": "$567,815 (2021-22), $687,360 (2022-23), $500,000 (2023-24), $400,000 (2024-25). Not payments to Generation."
+      },
+      "amount": 2155175,
+      "money": "Fisheries and Oceans Canada payments to WRI, 2021-22 to 2024-25",
+      "money_kind": "grant"
+    },
+    {
+      "from": "person:michael-cooper",
+      "to": "org:brookfield",
+      "label": "Asked who the undisclosed investors in a Brookfield fund are (Ethics Committee, Nov 24, 2025)",
+      "kind": "stated",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: slide 24",
+        "url": "https://www.ourcommons.ca/documentviewer/en/45-1/ETHI/meeting-18/evidence",
+        "quote": "A question, not proof of QIA investment in that fund."
+      }
+    },
+    {
+      "from": "person:michael-cooper",
+      "to": "company:qia",
+      "label": "Raised Qatar as a possible investor (a question, not proof)",
+      "kind": "stated",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: slide 24",
+        "url": "https://www.ourcommons.ca/documentviewer/en/45-1/ETHI/meeting-18/evidence"
+      }
+    },
+    {
+      "from": "person:diana-carney",
+      "to": "claim:carney-web",
+      "label": "Subject of the livestream",
+      "kind": "stated",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: presentation.html, slide 1"
+      }
+    },
+    {
+      "from": "person:carney",
+      "to": "claim:carney-web",
+      "label": "Subject of the livestream",
+      "kind": "stated",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: presentation.html, slide 1"
+      }
     }
   ],
   "events": [
@@ -1694,6 +2483,205 @@
       "src": {
         "doc": "@nsr/Files/CSIS_NSIRA.html",
         "loc": "chapter 3"
+      }
+    },
+    {
+      "date": "2025-03-31",
+      "title": "Jordan Solomon gives $1,750 to the Toronto Centre Liberal association",
+      "case": "case:ecostrat-liberal-insiders",
+      "src": {
+        "doc": "@eco/Images/Jordan Solomon.jpg",
+        "loc": "Elections Canada record"
+      }
+    },
+    {
+      "date": "2025-04-15",
+      "title": "Tammy Quinn gives $1,750 to the Toronto Centre Liberal association",
+      "text": "The archive's file name says \"Patty Quinn\"; the record says Tammy Quinn.",
+      "case": "case:ecostrat-liberal-insiders",
+      "src": {
+        "doc": "@eco/Images/Patty Quinn - Evan Solomon's Wife Donations to Liberals.jpg",
+        "loc": "Elections Canada record"
+      }
+    },
+    {
+      "date": "2025-09-01",
+      "title": "NRC grant of $630,000 to Ecostrat Inc. begins (to March 29, 2027)",
+      "case": "case:ecostrat-liberal-insiders",
+      "src": {
+        "doc": "@eco/Images/Ecostrat Ai Grant while Evan is in Cabinet.jpg",
+        "loc": "grant record 172-2025-2026-Q2-1034440"
+      }
+    },
+    {
+      "date": "2026-10-14",
+      "title": "Ecostrat Inc. lobbying registration by its CEO, Jordan Solomon, lists 26 institutions",
+      "case": "case:ecostrat-liberal-insiders",
+      "src": {
+        "doc": "@eco/Images/Jordan Solomon, lobbying Evan's office.jpg",
+        "loc": "left card"
+      }
+    },
+    {
+      "date": "2023-08-01",
+      "title": "General Atlantic's BeyondNetZero leads an investment round in Venterra",
+      "case": "case:the-carney-web-blue-finance-private-money",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: slide 20"
+      }
+    },
+    {
+      "date": "2023-09-18",
+      "title": "Natural Resources Canada contract to Gavin & Doherty Geosolutions ($58,080.60)",
+      "case": "case:the-carney-web-blue-finance-private-money",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: slide 21"
+      }
+    },
+    {
+      "date": "2025-09-30",
+      "title": "TechMet's annual return lists Diana Carney with 79 shares",
+      "case": "case:the-carney-web-blue-finance-private-money",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: slide 14"
+      }
+    },
+    {
+      "date": "2025-11-24",
+      "title": "MP Michael Cooper asks about undisclosed investors in a Brookfield fund",
+      "case": "case:the-carney-web-blue-finance-private-money",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: slide 24"
+      }
+    },
+    {
+      "date": "2025-12-08",
+      "title": "Cooper raises the question of undisclosed investors with the Ethics Commissioner",
+      "case": "case:the-carney-web-blue-finance-private-money",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: slide 24"
+      }
+    },
+    {
+      "date": "2026-01-01",
+      "title": "Two NRC grants to Planetary begin ($1,034,714 and $990,000)",
+      "case": "case:the-carney-web-blue-finance-private-money",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: slide 6"
+      }
+    },
+    {
+      "date": "2026-02-10",
+      "title": "Stripe registers to lobby on carbon removal policy",
+      "case": "case:the-carney-web-blue-finance-private-money",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: slide 7"
+      }
+    },
+    {
+      "date": "2026-04-17",
+      "title": "ACOA grant of up to $1.5 million to Planetary begins",
+      "case": "case:the-carney-web-blue-finance-private-money",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: slide 6"
+      }
+    },
+    {
+      "date": "2026-05-11",
+      "title": "Qatar Investment Authority commits US$500M to General Atlantic",
+      "case": "case:the-carney-web-blue-finance-private-money",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: slide 26"
+      }
+    },
+    {
+      "date": "2026-05-14",
+      "title": "Toronto Climate Week names Diana Fox Carney a featured speaker",
+      "case": "case:the-carney-web-blue-finance-private-money",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: slide 19"
+      }
+    },
+    {
+      "date": "2026-07-21",
+      "title": "Planetary meets Finance Canada",
+      "case": "case:the-carney-web-blue-finance-private-money",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: slide 7"
+      }
+    },
+    {
+      "date": "2026-08-06",
+      "title": "Planetary meets the Prime Minister's Office",
+      "case": "case:the-carney-web-blue-finance-private-money",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: slide 7"
+      }
+    },
+    {
+      "date": "2026-08-06",
+      "title": "Globe reports a meeting of Diana Carney, PMO staff and WRI",
+      "case": "case:the-carney-web-blue-finance-private-money",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: slide 31"
+      }
+    },
+    {
+      "date": "2026-09-16",
+      "title": "Diana Fox Carney becomes Canada's Ocean Envoy",
+      "case": "case:the-carney-web-blue-finance-private-money",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: story edition p. 9"
+      }
+    },
+    {
+      "date": "2026-10-01",
+      "title": "Stripe meets Finance Canada and the Prime Minister's Office",
+      "case": "case:the-carney-web-blue-finance-private-money",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: slide 7"
+      }
+    },
+    {
+      "date": "2026-10-15",
+      "title": "Canada promises $100M for offshore wind in Nova Scotia (Wind West)",
+      "case": "case:the-carney-web-blue-finance-private-money",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: slide 22"
+      }
+    },
+    {
+      "date": "2026-11-13",
+      "title": "Canada promises ORRAA CAD$14M over 4 years, at COP31",
+      "case": "case:the-carney-web-blue-finance-private-money",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: slide 27"
+      }
+    },
+    {
+      "date": "2026-11-26",
+      "title": "Globe reports blocked motions to call Diana Carney before committees",
+      "case": "case:the-carney-web-blue-finance-private-money",
+      "src": {
+        "doc": "@cwb/Files/Full Livestream Archive (ZIP).link",
+        "loc": "In the ZIP: slide 36; documents/Globe.pdf p. 1"
       }
     }
   ],

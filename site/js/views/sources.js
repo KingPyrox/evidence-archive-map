@@ -48,7 +48,7 @@ export async function render(root, params) {
     $('#f-table', root).innerHTML = table([
       { label: 'File', html: (f) => `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(fileName(f.path))}</a><div class="small muted">${esc(f.path)}</div>` },
       { label: 'Case', value: (f) => f.caseTitle },
-      { label: 'Size', num: true, value: (f) => bytes(f.size) },
+      { label: 'Size', num: true, value: (f) => f.size_label || bytes(f.size) },
       { label: 'Cited on the map', num: true, value: (f) => cited.get(f.path) || '' },
     ], rows, { empty: 'No files match.', limit: 20 });
   }
